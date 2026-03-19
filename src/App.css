@@ -1,0 +1,91 @@
+/* App.css — global styles and layout */
+
+/* ─── Google Fonts ─────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;800;900&display=swap');
+
+/* ─── CSS Reset + Base ─────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg:      #0a0e1a;
+  --color-surface: #12192b;
+  --color-border:  #ffffff18;
+  --color-gold:    #f1c40f;
+  --color-red:     #e74c3c;
+  --color-green:   #2ecc71;
+  --color-blue:    #3498db;
+  --font-main:     'Inter', system-ui, sans-serif;
+  --font-mono:     'Orbitron', 'Courier New', monospace;
+}
+
+html, body, #root {
+  height: 100%;
+  min-height: 100dvh;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--color-bg);
+  color: #fff;
+  line-height: 1.4;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse at top,    #0f3460 0%, transparent 60%),
+    radial-gradient(ellipse at bottom, #1a1a2e 0%, transparent 60%);
+  background-attachment: fixed;
+}
+
+/* ─── App Layout ────────────────────────────────────── */
+.app-root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ─── Header ────────────────────────────────────────── */
+.app-header {
+  width: 100%;
+  max-width: 640px;
+  padding: 16px 20px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-title {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--color-gold);
+  text-shadow: 0 0 20px #f1c40f66;
+  letter-spacing: 1px;
+}
+
+.app-subtitle {
+  font-size: 0.7rem;
+  color: #ffffff55;
+  font-style: italic;
+}
+
+/* ─── Main content ──────────────────────────────────── */
+.app-main {
+  width: 100%;
+  max-width: 640px;
+  padding: 14px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+/* ─── Responsive ────────────────────────────────────── */
+@media (max-width: 480px) {
+  .app-title     { font-size: 1.1rem; }
+  .app-main      { padding: 10px 10px 24px; gap: 10px; }
+}

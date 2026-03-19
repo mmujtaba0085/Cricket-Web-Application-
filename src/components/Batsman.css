@@ -1,0 +1,37 @@
+/* Batsman.css */
+
+.batsman-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  filter: drop-shadow(0 4px 14px #000b);
+}
+
+/* ── Bat arm pivot ── */
+.batsman-svg .bat-arm {
+  transform-origin: 60px 40px;
+}
+
+/* ── Swing animation (triggered on HIT click) ── */
+@keyframes batSwing {
+  0%   { transform: rotate(0deg); }
+  15%  { transform: rotate(-70deg) translateY(-6px); }
+  45%  { transform: rotate(35deg); }
+  70%  { transform: rotate(-15deg); }
+  90%  { transform: rotate(8deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.batsman-wrap.swinging .bat-arm {
+  animation: batSwing 0.55s ease-out forwards;
+}
+
+/* ── Idle bob when not swinging ── */
+@keyframes idleBob {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-4px); }
+}
+
+.batsman-wrap.idle-bob {
+  animation: idleBob 2.4s ease-in-out infinite;
+}

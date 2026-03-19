@@ -1,0 +1,82 @@
+/* Ball.css */
+
+.ball-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Natural position at bowler end (top of pitch-action) */
+}
+
+/* ── Ball visual ── */
+.cricket-ball {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 33%, #ff5555 0%, #cc0000 40%, #7a0000 100%);
+  box-shadow: 0 3px 12px #8b000099, inset 0 -4px 8px #00000033;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Seam lines ── */
+.seam {
+  position: absolute;
+  border: 1.5px solid #ffddcc88;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.seam-curve-1 {
+  width: 18px; height: 20px;
+  top: 4px; left: -2px;
+  border-color: #ffccaa66;
+  transform: rotate(-20deg);
+}
+.seam-curve-2 {
+  width: 18px; height: 20px;
+  top: 4px; right: -2px;
+  border-color: #ffccaa66;
+  transform: rotate(20deg);
+}
+
+/* ── Shine ── */
+.ball-shine {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8 0%, transparent 80%);
+  top: 5px;
+  left: 7px;
+}
+
+/* ── Bowling animation: ball flies from bowler (top) to batsman (bottom) ── */
+@keyframes bowl {
+  0%   {
+    transform: translateY(-110px) scale(0.45);
+    opacity: 0.5;
+  }
+  20%  { opacity: 1; }
+  70%  { transform: translateY(10px) scale(1.15); }
+  90%  { transform: translateY(0px)  scale(0.95); }
+  100% { transform: translateY(0px)  scale(1); }
+}
+
+/* Spin rotation on the ball itself during delivery */
+@keyframes spinBall {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(540deg); }
+}
+
+.ball-container.bowling .cricket-ball {
+  animation: bowl 0.6s ease-in forwards;
+}
+
+/* ── Idle float ── */
+@keyframes ballFloat {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-5px); }
+}
+
+.ball-container:not(.bowling) .cricket-ball {
+  animation: ballFloat 2.2s ease-in-out infinite;
+}

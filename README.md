@@ -303,8 +303,6 @@ App.jsx                   ← orchestration, reads from useGameState
 
 ## 6. Screenshots
 
-> Each screenshot includes a sticky note:
-> **Name:** Muhammad Mujtaba | **Roll No:** 22i-2123 | **Section:** A
 
 ### Screenshot 1 — Aggressive Batting in Action
 ![Aggressive Batting in Action](./screenshots/a.png)
